@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galactic Jackpot — Slot Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated starfield sits behind everything -->
+  <canvas id="starfield"></canvas>
+
+  <main class="stage">
+
+    <header class="marquee">
+      <h1 class="marquee__title">
+        <span class="marquee__letter" style="--i:0">G</span><span class="marquee__letter" style="--i:1">A</span><span class="marquee__letter" style="--i:2">L</span><span class="marquee__letter" style="--i:3">A</span><span class="marquee__letter" style="--i:4">C</span><span class="marquee__letter" style="--i:5">T</span><span class="marquee__letter" style="--i:6">I</span><span class="marquee__letter" style="--i:7">C</span>
+      </h1>
+      <h2 class="marquee__subtitle">JACKPOT</h2>
+    </header>
+
+    <div class="cabinet">
+
+      <!-- Cabinet top: reel viewport -->
+      <div class="viewport">
+        <div class="viewport__glow"></div>
+        <div class="reels" id="reels">
+          <div class="reel" data-reel="0">
+            <div class="reel__strip" id="strip-0"></div>
+          </div>
+          <div class="reel" data-reel="1">
+            <div class="reel__strip" id="strip-1"></div>
+          </div>
+          <div class="reel" data-reel="2">
+            <div class="reel__strip" id="strip-2"></div>
+          </div>
+        </div>
+        <div class="payline" aria-hidden="true"></div>
+      </div>
+
+      <!-- Message strip: shows win/lose/status text -->
+      <div class="message-strip" id="messageStrip">
+        <span id="messageText">Pull the lever to begin</span>
+      </div>
+
+      <!-- Control panel -->
+      <div class="panel">
+
+        <div class="panel__readout">
+          <div class="readout">
+            <span class="readout__label">Credits</span>
+            <span class="readout__value" id="creditsValue">100</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Bet</span>
+            <span class="readout__value" id="betValue">10</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Last Win</span>
+            <span class="readout__value" id="winValue">0</span>
+          </div>
+        </div>
+
+        <div class="panel__controls">
+          <button class="btn btn--ghost" id="betDownBtn" aria-label="Decrease bet">−</button>
+          <button class="btn btn--ghost" id="betUpBtn" aria-label="Increase bet">+</button>
+          <button class="btn btn--ghost" id="maxBetBtn">Max Bet</button>
+          <button class="btn btn--spin" id="spinBtn">SPIN</button>
+          <button class="btn btn--ghost" id="payTableBtn">Paytable</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Lever, sits to the right of the cabinet -->
+    <button class="lever" id="leverBtn" aria-label="Pull lever to spin">
+      <span class="lever__rail"></span>
+      <span class="lever__handle">
+        <span class="lever__knob"></span>
+      </span>
+      <span class="lever__base"></span>
+    </button>
+
+  </main>
+
+  <!-- Paytable modal -->
+  <div class="modal" id="payTableModal" hidden>
+    <div class="modal__panel">
+      <button class="modal__close" id="payTableClose" aria-label="Close paytable">×</button>
+      <h3 class="modal__title">Payout Table</h3>
+      <p class="modal__hint">Match 3 across the center line. Two-of-a-kind pays a small consolation.</p>
+      <ul class="paytable-list" id="paytableList"></ul>
+    </div>
+  </div>
+
+  <!-- Out of credits modal -->
+  <div class="modal" id="brokeModal" hidden>
+    <div class="modal__panel">
+      <h3 class="modal__title">Out of Credits</h3>
+      <p class="modal__hint">The reels have taken everything. Want a fresh 100 credits?</p>
+      <button class="btn btn--spin" id="restockBtn">Restock Credits</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
