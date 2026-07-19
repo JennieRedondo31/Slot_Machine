@@ -1,8 +1,8 @@
 # Royal Jackpot
 
 ## Members:
-## **1. Jennie Lou L. Redondo**
-## **2. Lian Suzaine Sultan**
+## **1. Lian Suzaine Sultan**
+## **2. Jennie Lou L. Redondo**
 
 This is our slot machine game project. It's a casino card-themed slot machine that you can play in the browser. Made using just HTML, CSS, and JavaScript (no frameworks, no libraries, just plain code).
 
